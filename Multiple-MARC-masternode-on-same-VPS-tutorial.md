@@ -4,13 +4,13 @@ You only ever need one copy of the programs. One MARC. You can have as many node
 
 You only need to duplicate the ".marcoin" folder.
 
-Here is how you can do it.
+### Here is how you can do it.
 
 First, stop the first masternode.
 
 #### If you stop the wallet of an active masternode, you have only a few minutes to start it again before you lose you place in the queue, and have to restart the masternode. This happens after about 15-20 minutes. So make sure you have time to finish all of these commands before stopping your masternode.
 
-`marcoin-cli stop`
+`service marcoin stop`
 
 Then you rename the **.marcoin** folder to **.marcoin01**
 
@@ -28,11 +28,12 @@ Now you need to edit the **.conf** folder for **.marcoin01**
 
 You need to check next lines. The first specifies the IP address that this node should use, the second specifies the remote protocol command port to listen to for commands. The rpc port can be any unused port on your vps. Replace the **123.456.789.000** below with the ip you want to bind to this masternode.
 
+`bind=123.456.789.000`
+
 `rpcport=44005`
 
 `listen=0`
 
-`bind=123.456.789.000`
 
 Now save and exit nano. Hit ctrl + x, then y, then enter.
 
@@ -132,6 +133,6 @@ and check the status of the masternode with
 
 `watch marcoin-cli -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf masternode status`
 
-Once you see it change to "not yet activated" you can start the masternode from the controller wallet.
+Once you see it change to "Hot node, waiting for remote activation" you can start the masternode from the local wallet.
 
 After a few minutes, if everything is set up correctly, you should see the VPS change to "Masternode started", a few minutes after that it will show as enabled on the controller wallet.
