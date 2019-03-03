@@ -8,11 +8,11 @@ Here is how you can do it.
 
 First, stop the first masternode.
 
-### If you stop the wallet of an active masternode, you have only a few minutes to start it again before you lose you place in the queue, and have to restart the masternode. This happens after about 15-20 minutes. So make sure you have time to finish all of these commands before stopping your masternode.
+#### If you stop the wallet of an active masternode, you have only a few minutes to start it again before you lose you place in the queue, and have to restart the masternode. This happens after about 15-20 minutes. So make sure you have time to finish all of these commands before stopping your masternode.
 
 `./marcoin-cli stop`
 
-Then you rename the .marcoin folder to .marcoin01
+Then you rename the *.marcoin* folder to **.marcoin01**
 
 `cd`
 
