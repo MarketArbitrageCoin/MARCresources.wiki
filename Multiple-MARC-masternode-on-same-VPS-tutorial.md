@@ -14,7 +14,7 @@ First, stop the first masternode.
 
 Then you rename the .marcoin folder to .marcoin01
 
-cd
+`cd`
 
 `mv .marcoin .marcoin01`
 
