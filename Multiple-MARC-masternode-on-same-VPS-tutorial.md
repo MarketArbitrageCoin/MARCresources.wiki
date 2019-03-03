@@ -27,13 +27,13 @@ Now you need to edit the **.conf** folder for **.marcoin01**
 `nano .marcoin01/marcoin.conf`
 
 #### You can skip this, by default this lines already in your .conf file. 
-*You need to check next - two lines. The first specifies the IP address that this node should use, the second specifies the remote protocol command port to listen to for commands. The rpc port can be any unused port on your vps. Replace the **123.456.789.000** below with the ip you want to bind to this masternode.
+***You need to check next - two lines. The first specifies the IP address that this node should use, the second specifies the remote protocol command port to listen to for commands. The rpc port can be any unused port on your vps. Replace the **123.456.789.000** below with the ip you want to bind to this masternode.
 
 `bind=123.456.789.000`
 
 `rpcport=44005`
 
-Now save and exit nano. Hit ctrl + x, then y, then enter.*
+Now save and exit nano. Hit ctrl + x, then y, then enter.***
 
 Now it's time to restart the first wallet. To pass any command to the first wallet now requires that you explicitly state which node you are sending the command to. You must specify the data location, as well as the .conf file location.
 
