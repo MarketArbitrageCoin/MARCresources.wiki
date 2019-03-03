@@ -29,7 +29,9 @@ Now you need to edit the **.conf** folder for **.marcoin01**
 You need to check next lines. The first specifies the IP address that this node should use, the second specifies the remote protocol command port to listen to for commands. The rpc port can be any unused port on your vps. Replace the **123.456.789.000** below with the ip you want to bind to this masternode.
 
 `rpcport=44005`
+
 `listen=0`
+
 `bind=123.456.789.000`
 
 Now save and exit nano. Hit ctrl + x, then y, then enter.
