@@ -12,26 +12,26 @@ First, stop the first masternode.
 
 `./marcoin-cli stop`
 
-Then you rename the *.marcoin* folder to **.marcoin01**
+Then you rename the **.marcoin** folder to **.marcoin01**
 
 `cd`
 
 `mv .marcoin .marcoin01`
 
-Next, copy the .marcoin01 folder
+Next, copy the **.marcoin01** folder
 
 `cp -r .marcoin01 .marcoin02`
 
-Now you need to edit the .conf folder for .marcoin01
+Now you need to edit the **.conf** folder for **.marcoin01**
 
 `nano .marcoin01/marcoin.conf`
 
-You need to add two lines. The first specifies the IP address that this node should use, the second specifies the remote protocol command port to listen to for commands. The rpc port can be any unused port on your vps. Replace the 123.456.789.000 below with the ip you want to bind to this masternode.
+You need to add two lines. The first specifies the IP address that this node should use, the second specifies the remote protocol command port to listen to for commands. The rpc port can be any unused port on your vps. Replace the **123.456.789.000** below with the ip you want to bind to this masternode.
 
-bind=123.456.789.000
+```bind=123.456.789.000
 
 rpcport=44004
-
+```
 Now save and exit nano. Hit ctrl + x, then y, then enter.
 
 Now it's time to restart the first wallet. To pass any command to the first wallet now requires that you explicitly state which node you are sending the command to. You must specify the data location, as well as the .conf file location.
@@ -39,11 +39,11 @@ Now it's time to restart the first wallet. To pass any command to the first wall
 So to start the first mn, type: 
 `./marcoind -datadir=/root/.marcoin01 -config=/root/.marcoin01/marcoin.conf -daemon`
 
-#As long as you completed the above steps within 15 minutes, you do not need to restart the masternode from the controller wallet.
+#### As long as you completed the above steps within 15 minutes, you do not need to restart the masternode from the controller wallet.
 
 Now, to set up your second node.
 
-first we need to delete some things from .marcoin02 that we copied, but don't need.
+first we need to delete some things from **.marcoin02** that we copied, but don't need.
 
 `cd .marcoin02`
 
@@ -53,7 +53,7 @@ first we need to delete some things from .marcoin02 that we copied, but don't ne
 
 `rm backups -r`
 
-Now you can copy .marcoin02 as many times as you need to. If you have 4 masternodes to set up (and 4 IPs) type:
+Now you can copy **.marcoin02** as many times as you need to. If you have 4 masternodes to set up (and 4 IPs) type:
 
 `cp -r .marcoin02 .marcoin03`
 
@@ -65,7 +65,7 @@ Now you need to set up the .conf file for the new masternodes.
 
 `nano .marcoin02/marcoin.conf`
 
-for each of the new .marcoin folders, edit the conf files and add the following lines add the conf details, including the IP, and unique RPC port. Increment the RPC port by one for each of your masternodes
+for each of the new **.marcoin** folders, edit the conf files and add the following lines add the conf details, including the IP, and unique RPC port. Increment the RPC port by one for each of your masternodes
 
 `rpcport=44005`
 
@@ -105,7 +105,7 @@ Now stop the second wallet
 
 `./marcoin-cli -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf stop`
 
-and edit the .conf file
+and edit the **.conf** file
 
 `nano .marcoin02/marcoin.conf`
 
