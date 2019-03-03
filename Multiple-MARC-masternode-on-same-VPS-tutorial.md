@@ -31,6 +31,7 @@ You need to add two lines. The first specifies the IP address that this node sho
 `bind=123.456.789.000`
 
 `rpcport=44004`
+
 Now save and exit nano. Hit ctrl + x, then y, then enter.
 
 Now it's time to restart the first wallet. To pass any command to the first wallet now requires that you explicitly state which node you are sending the command to. You must specify the data location, as well as the .conf file location.
