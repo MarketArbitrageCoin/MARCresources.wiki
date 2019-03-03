@@ -37,7 +37,8 @@ Now save and exit nano. Hit ctrl + x, then y, then enter.
 Now it's time to restart the first wallet. To pass any command to the first wallet now requires that you explicitly state which node you are sending the command to. You must specify the data location, as well as the .conf file location.
 
 So to start the first mn, type: 
-`./marcoind -datadir=/root/.marcoin01 -config=/root/.marcoin01/marcoin.conf -daemon`
+
+`marcoind -datadir=/root/.marcoin01 -config=/root/.marcoin01/marcoin.conf -daemon`
 
 #### As long as you completed the above steps within 15 minutes, you do not need to restart the masternode from the controller wallet.
 
@@ -65,9 +66,9 @@ Now you need to set up the .conf file for the new masternodes.
 
 `nano .marcoin02/marcoin.conf`
 
-for each of the new **.marcoin** folders, edit the conf files and add the following lines add the conf details, including the IP, and unique RPC port. Increment the RPC port by one for each of your masternodes
+for each of the new **.marcoin** folders, edit the conf files and add the following lines add the conf details, including the IP, and unique RPC port. **Increment the RPC port by one for each of your masternodes**
 
-`rpcport=44005`
+`rpcport=44006`
 
 `bind=[your ip address]`
 
@@ -79,17 +80,17 @@ Save and exit nano as before: Hit ctrl + x, then y, then enter.
 
 Now you start your new wallets. You need to specify which one you are sending commands to remember.
 
-`./marcoind -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf -daemon`
+`marcoind -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf -daemon`
 
-`./marcoind -datadir=/root/.marcoin03 -config=/root/.marcoin03/marcoin.conf -daemon`
+`marcoind -datadir=/root/.marcoin03 -config=/root/.marcoin03/marcoin.conf -daemon`
 
-`./marcoind -datadir=/root/.marcoin04 -config=/root/.marcoin04/marcoin.conf -daemon`
+`marcoind -datadir=/root/.marcoin04 -config=/root/.marcoin04/marcoin.conf -daemon`
 
 You will need to give them a few minutes to generate their wallets and catch up to the latest block.
 
 type:
 
-`watch ./marcoin-cli -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf getblockcount`
+`watch marcoin-cli -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf getblockcount`
 
 This will show up as an error about "building wallet" for a while, and then change to teh block count. Once the block count is at the latest block (check [MARC Explorer](http://explorer.marcoin.cc/)) you can move on to the next step.
 
@@ -97,13 +98,13 @@ Exit the "watch" with ctrl + c
 
 Now you need to get the masternode genkey for the new wallets.
 
-`./marcoin-cli -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf masternode genkey`
+`marcoin-cli -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf masternode genkey`
 
 Save the string that it returns to notepad
 
 Now stop the second wallet
 
-`./marcoin-cli -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf stop`
+`marcoin-cli -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf stop`
 
 and edit the **.conf** file
 
@@ -121,11 +122,11 @@ Do this for as other masternodes as you are setting up today. Each one needs its
 
 Now the second wallet has become a "potential" masternode. start it with :
 
-`./marcoind -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf -daemon`
+`marcoind -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf -daemon`
 
 and check the status of the masternode with
 
-`watch ./marcoin-cli -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf masternode status`
+`watch marcoin-cli -datadir=/root/.marcoin02 -config=/root/.marcoin02/marcoin.conf masternode status`
 
 Once you see it change to "not yet activated" you can start the masternode from the controller wallet.
 
