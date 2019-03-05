@@ -32,8 +32,6 @@ You need to check next lines. The first specifies the IP address that this node 
 
 `rpcport=44005`
 
-`listen=0`
-
 
 Now save and exit nano. Hit ctrl + x, then y, then enter.
 
@@ -72,8 +70,6 @@ Now you need to set up the .conf file for the new masternodes.
 for each of the new **.marcoin** folders, edit the conf files and add the following lines add the conf details, including the IP, and unique RPC port. **Increment the RPC port by one for each of your masternodes**
 
 `rpcport=44006`
-
-`listen=0`
 
 `bind=[your ip address]`
 
