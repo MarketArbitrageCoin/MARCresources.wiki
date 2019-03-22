@@ -1,8 +1,7 @@
 It possible to run several masternodes from one VPS. Each masternode requires its own unique IPv6 address. 
 Visit https://www.tunnelbroker.net/ register there and "Create Regular Tunnel" 
 Enter Your VPS IPv4 as Endpoint and select any from Available Tunnel Servers.
-
-Now you get IPv6 tunnel for your VPS and Client IPv6 Address
+Now you get IPv6 tunnel for your VPS and Client IPv6 Address.
 Using Example Configuration select "Debian/Ubuntu" , copy and paste the following into /etc/network/interfaces
 
 `nano /etc/network/interface`
