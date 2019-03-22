@@ -1,4 +1,30 @@
-It possible to run several masternodes from one VPS. Each masternode requires its own unique IPV4 address. Contact your VPS provider to ask them how you can add one to your machine. Each masternode also requires its own transaction of exactly 1000 MARC, held in the controller wallet.
+It possible to run several masternodes from one VPS. Each masternode requires its own unique IPv6 address. 
+Visit https://www.tunnelbroker.net/ register there and "Create Regular Tunnel" 
+Enter Your VPS IPv4 as Endpoint and select any from Available Tunnel Servers
+Now you get IPv6 tunnel for your VPS and Client IPv6 Address
+Using Example Configuration select "Debian/Ubuntu" , copy and paste the following into /etc/network/interfaces
+
+`nano /etc/network/interface`
+
+```
+auto he-ipv6
+iface he-ipv6 inet6 v4tunnel
+        address 2001:470:xxxx:xxx::2
+        netmask 64
+        endpoint xxx.xxx.xxx.xxx
+        local yyy.yyy.yyy.yyy
+        ttl 255
+        gateway 2001:470:xxx:xxx::1
+
+// Add IPv6 addresses
+
+up /sbin/ip -6 addr add dev he-ipv6 2001:470:xxx:xxx::3
+up /sbin/ip -6 addr add dev he-ipv6 2001:470:xxx:xxx::4
+up /sbin/ip -6 addr add dev he-ipv6 2001:470:xxx:xxx::5
+...
+```
+
+Each masternode also requires its own transaction of exactly 1000 MARC, held in the controller wallet.
 
 You only ever need one copy of the programs. One MARC. You can have as many nodes of a coin running on a single vps as you have IP's on that machine.
 
@@ -26,9 +52,10 @@ Now you need to edit the **.conf** folder for **.marcoin01**
 
 `nano .marcoin01/marcoin.conf`
 
-You need to check next lines. The first specifies the IP address that this node should use, the second specifies the remote protocol command port to listen to for commands. The rpc port can be any unused port on your vps. Replace the **123.456.789.000** below with the ip you want to bind to this masternode.
+You need to check next lines. The first specifies the IP address that this node should use, the second specifies the remote protocol command port to listen to for commands. The rpc port can be any unused port on your vps. Replace the **2001:470:xxx:xxx::3** below with the ip you want to bind to this masternode.
 
-`bind=123.456.789.000`
+`bind=[2001:470:xxx:xxx::3]`
+`externalip=[2001:470:xxx:xxx::3]`
 
 `rpcport=44005`
 
