@@ -24,6 +24,11 @@ up /sbin/ip -6 addr add dev he-ipv6 2001:470:xxx:xxx::4
 up /sbin/ip -6 addr add dev he-ipv6 2001:470:xxx:xxx::5
 ...
 ```
+Now save and exit nano. Hit ctrl + x, then y, then enter.
+
+Restart networking for changes applying
+
+`sudo systemctl restart networking`
 
 Each masternode also requires its own transaction of exactly 1000 MARC, held in the controller wallet.
 
