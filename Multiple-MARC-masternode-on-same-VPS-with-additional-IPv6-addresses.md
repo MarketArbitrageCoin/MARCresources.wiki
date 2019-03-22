@@ -61,6 +61,7 @@ Now you need to edit the **.conf** folder for **.marcoin01**
 You need to check next lines. The first specifies the IP address that this node should use, the second specifies the remote protocol command port to listen to for commands. The rpc port can be any unused port on your vps. Replace the **2001:470:xxx:xxx::3** below with the ip you want to bind to this masternode.
 
 `bind=[2001:470:xxx:xxx::3]`
+
 `externalip=[2001:470:xxx:xxx::3]`
 
 `rpcport=44005`
